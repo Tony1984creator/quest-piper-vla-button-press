@@ -1,11 +1,21 @@
 # Dated evidence ledger
 
-**Reporting date:** 2026-11-09  
+**Reporting date:** 2026-11-16  
 **Evidence level:** offline simulation probe
 
 For the route → implementation → result → decision sequence, see [research rounds](docs/research-rounds.md). The table below groups completed measurements by study and should not be read as one combined benchmark.
 
-## Current completed evidence — 2026-11-09
+## Current completed evidence — 2026-11-16
+
+- **Object full-suite confirmation:** author BC 259/600 → Bo4 304/600; +7.50 pp, 95% physical-scene bootstrap interval [+2.67,+12.33], 129 recoveries and 84 harms. Three hundred physical initial states, two policy noises each; all ten tasks included.
+- **Separate Long evidence:** Task 2 E2 BC 100/256 → Bo4 121/256; +8.20 pp [+1.95,+14.45]. Task/analysis were chosen during development. The earlier first Long adjusted interval [+3.91,+28.91] is **98.75%**, not 95%; its 95% interval is [+6.25,+26.56].
+- **Actual inference timing:** fixed Object observations, five warmups, sixty measured samples per condition on a shared A100. Median/p90 ms: BC 231.91/233.80; N1+Q 273.54/275.27; N4+Q 287.42/289.11; N16+Q 349.51/351.06.
+- **Timing boundary:** includes resident-tensor vision, batched action generation, scoring and selection; excludes CPU preprocessing, postprocessing, I/O and simulation. All conditions keep actor and critic resident. No chip measurement, deployment speedup, critic-memory subtraction or non-inferiority claim.
+- **Attribution:** native author selection is reproduced, not invented here. Same-pool uniform-selection superiority remains unresolved; original Long gain-retention gate remains failed. Learned trigger and keyframe-Q-gradient framework benefit are not established.
+
+November 16 live verification matched the selected delivery files to their final SHA256 manifest and checked sixty raw timing samples per condition. Report arithmetic retains 300 rather than 600 independent Object scenes. This check did not repeat full trajectory audits or timing runs. No new training, simulation or physical robot action was started; mc509 remains unreachable.
+
+## Previously checked evidence — 2026-11-09
 
 | Study | Outcome | Limit |
 | --- | --- | --- |

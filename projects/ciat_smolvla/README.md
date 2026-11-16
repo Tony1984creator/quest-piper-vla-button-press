@@ -16,19 +16,19 @@ This project is a **measurement and evidence-design study**, not a robot-control
 
 No raw trajectories, task descriptions, model files, environment configuration, execution paths, or simulator/control code are included. Public numbers are aggregated so the portfolio communicates experimental reasoning without exposing the underlying asset.
 
-## Current snapshot — 2026-11-09
+## Current snapshot — 2026-11-16
 
-**Strongest result:** the author's native best-of-eight selection (Bo8) repeatedly beats single sampling on Task 2 in simulation. This is task-specific reproduction of an existing method, not a new selector, a learned trigger, or a general VLA gain.
+**New confirmation:** native author best-of-four selection (Bo4) improves Object-suite success from **259/600 to 304/600** across all ten tasks. This is reproduction/evaluation of an existing method, not a new selector or proof of the original keyframe-plus-gradient architecture.
 
-| Study | Task 2 outcomes | Evidence boundary |
+| Evidence | Result | Scope |
 | --- | --- | --- |
-| Frozen confirmation | Single sampling 42/128; native Bo8 63/128 (33 recoveries, 12 harms, +16.41 pp). | 64 physical scenes with two policy draws each. Nominal adjusted scene-clustered interval [+3.91,+28.91] pp. QGF and Task 3 intervals still span zero. |
-| E1 timing and dose | Single sampling 91/256; dense Bo8 122/256 (+12.11 pp). | 128 new scenes, two draws per scene. Visual-residual and Q-gap gates did not beat random Bo8 in adjusted comparisons. |
-| E2 candidate count and timing | Single sampling 100/256; dense Bo8 119/256; dense Bo4 121/256. | Bo4 sampled 78.02 vs 156.72 candidates per episode. Close success point estimates and roughly half the candidates do not establish non-inferiority or lower end-to-end latency. |
+| Object confirmation | +7.50 pp, scene-clustered 95% interval [+2.67,+12.33]; 129 recoveries/84 harms. | 300 physical initial states × two policy noises. All ten tasks retained; 600 is not the independent-state count. |
+| Long Task 2 E2 | BC 100/256, Bo4 121/256; +8.20 pp [+1.95,+14.45]. | Development-selected task and analysis. Long and Object are two LIBERO suites, not independent robot platforms. |
+| Fixed-observation inference timing | A100 median: BC 231.91 ms; N1+Q 273.54; N4+Q 287.42; N16+Q 349.51. Sixty samples per condition. | Resident-tensor encoding/generation/scoring/selection only; excludes CPU preprocessing, postprocessing, I/O and simulation. Not end-to-end robot latency. |
 
-These are inference/control evaluations of a frozen actor and released critic, not new model training. Earlier public-data training and QGF reference experiments remain separate. The November 9 check used local delivery evidence because both workstations timed out: manifest hashes and Task 2 confirmation pair counts were checked, and E2 summary copies matched. No fresh server or physical robot result is claimed.
+The frozen actor has 450,046,176 parameters; the paired Object twin critic has 43,756,674. No new training occurred in the hardware-material delivery. Shared-process memory retains both models even for BC, so memory differences do not estimate critic size. N16/N1+Q median ratio 1.28 is a measured GPU batching result, not a hardware-independent scaling law or chip result.
 
-Read the [research rounds](docs/research-rounds.md) and [dated evidence ledger](evidence.md) for the complete comparisons.
+Live research-server delivery manifest bindings were checked for results, timing and method/negative-result records; all timing conditions contain sixty raw samples. Full raw rollout audits and model inference were not rerun. mc509 still times out. See the [dated evidence ledger](evidence.md) and [research rounds](docs/research-rounds.md).
 
 ## Experiment map
 

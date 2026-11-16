@@ -1,6 +1,6 @@
 # VLA-Corrector research rounds
 
-**Checked:** 2026-11-09 against local delivery records; both workstations timed out. These are distinct simulation protocols, not one leaderboard.
+**Checked:** 2026-11-16. Live delivery results/timing/method manifest bindings checked; all earlier rounds retain their original verification scope.
 
 | Round | Question | Implementation and fixed comparison | Observed result | Decision |
 | --- | --- | --- | --- | --- |
@@ -388,6 +388,18 @@ E1's visual gate versus random Bo8 is −2.34 pp (adjusted 97.5% interval [−9.
 In E2, Bo4 uses 78.02 candidates per episode versus dense Bo8's 156.72. The retention lower bound 0.231 misses the preset 0.60 gate, and the dense anchor gain of +7.42 pp falls below the preset +8 pp. The early-window arm W1 does not beat full-horizon random Bo8 (−3.52 pp, adjusted interval [−8.98,+1.95]). The additional randomized W2 control was not run; conditioning on equal realized dose afterward cannot replace it.
 
 The reusable assets are the frozen scene splits, paired evaluation/audit pipeline, and documented rescue/harm examples. These experiments use frozen weights in simulation; they establish neither new training nor physical robot performance. Both SSH targets timed out on this check. Confirmation pair counts were recomputed from the local hash-bound CSV; E1/E2 counts were read from local completion/summary records, not rerun on the server.
+
+## Round 26: full Object confirmation and scoped hardware costs
+
+The new independent Object confirmation retains all ten tasks: 300 physical initial states × two policy noises. Author BC succeeds 259/600 and Bo4 304/600, with 129 recoveries and 84 harms. The +7.50 pp scene-clustered 95% interval is [+2.67,+12.33]. This extends the task-specific Long evidence to another LIBERO suite, not another hardware platform. It reproduces author selection rather than establishes a new algorithm or superiority over same-pool random selection.
+
+Long E2 remains separate: Bo4 121/256 vs BC 100/256 (+8.20 pp). Its development task selection and failed gain-retention criterion are retained. Earlier Long confirmation's [+3.91,+28.91] interval is nominal adjusted 98.75%; its 95% interval is [+6.25,+26.56].
+
+A fixed-observation A100 inference study uses five warmups and sixty samples each for BC and N=1/2/4/8/16 selection. Median times in that order are 231.91/273.54/279.08/287.42/306.95/349.51 ms. The actor has 450,046,176 parameters; Object critic 43,756,674. The N16/N1+Q median ratio is 1.28, showing batching behavior for this model/device, not sixteen-fold latency scaling.
+
+Resident-tensor vision, batched generation, critic scoring and selection are timed; CPU preprocessing, postprocessing, I/O and simulation are excluded. BC omits Q computation but the critic stays resident, so allocated/reserved memory differences cannot identify critic footprint. Shared GPU timing is not chip deployment, an end-to-end control deadline or a universal throughput result.
+
+Delivery includes preserved negative Corrector/OGG/QGF/gating findings and method/source distinctions. Long demonstration videos show original Bo8, not newly rerun Bo4. No new training or success-rate experiment was performed for the hardware-material delivery. The November 16 monitor verified selected live manifest hashes and raw timing sample counts, not all prior raw trajectories. Further chip mapping, a same-candidate uniform comparator and any new experiment remain uncompleted research choices.
 
 ## Public evidence boundary
 
