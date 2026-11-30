@@ -37,7 +37,7 @@ Only the reusable, hardware-independent contracts and aggregate evidence are pub
 | VLA-JEPA 2.1 | 386 teacher tensors mapped, 12 reinitialized; strict loading and a 100-step real-data training pilot completed. | Offline probe | Demonstrates a controlled representation-model migration rather than an unverified swap. |
 | Evo-Depth | 300-step action-head-only controlled pilot; same fixed 187-batch evaluation changed masked-flow loss 0.841452 → 0.244856. | Offline probe | Couples optimization evidence to a fixed evaluation protocol. |
 | Visual review | HSV + component + temporal workflow emitted 421 candidates; 48 stratified samples were visually positive. | Offline probe | Reduces review effort without relabelling image evidence as success. |
-| VLA-Corrector / CIAT | Reproduced author Bo4 selection across the complete Object suite: 259/600 → 304/600 (+7.50 pp), with 300 physical scenes and explicit harm counts. Added scoped A100 candidate-batch timing. | Simulation confirmation; inference microbenchmark | Existing-method reproduction, not novel selection, chip deployment or established trigger benefit. [Research rounds](projects/ciat_smolvla/docs/research-rounds.md) |
+| VLA-Corrector / CIAT | Verified frozen VGAS selection and implemented shared-prefix inference. Matched Object CUDA Graph evaluation reduces four-way calls from 2,061 to 1,000 with 110/200 successes in each multi-candidate arm. | Simulation and A100 inference | First-five saves 84.55 ms of mean core inference per episode versus full Bo4. [Research rounds](projects/ciat_smolvla/docs/research-rounds.md) |
 
 ## Two data assets, two roles
 

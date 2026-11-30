@@ -16,19 +16,19 @@ This project is a **measurement and evidence-design study**, not a robot-control
 
 No raw trajectories, task descriptions, model files, environment configuration, execution paths, or simulator/control code are included. Public numbers are aggregated so the portfolio communicates experimental reasoning without exposing the underlying asset.
 
-## Current snapshot — 2026-11-16
+## Current snapshot — 2026-11-30
 
-**New confirmation:** native author best-of-four selection (Bo4) improves Object-suite success from **259/600 to 304/600** across all ten tasks. This is reproduction/evaluation of an existing method, not a new selector or proof of the original keyframe-plus-gradient architecture.
+The frozen SmolVLA/VGAS follow-on now has a shared visual-language prefix, width-specific CUDA Graph replay, and paired simulation results for early-window candidate selection.
 
-| Evidence | Result | Scope |
+| Study | Result | Scope |
 | --- | --- | --- |
-| Object confirmation | +7.50 pp, scene-clustered 95% interval [+2.67,+12.33]; 129 recoveries/84 harms. | 300 physical initial states × two policy noises. All ten tasks retained; 600 is not the independent-state count. |
-| Long Task 2 E2 | BC 100/256, Bo4 121/256; +8.20 pp [+1.95,+14.45]. | Development-selected task and analysis. Long and Object are two LIBERO suites, not independent robot platforms. |
-| Fixed-observation inference timing | A100 median: BC 231.91 ms; N1+Q 273.54; N4+Q 287.42; N16+Q 349.51. Sixty samples per condition. | Resident-tensor encoding/generation/scoring/selection only; excludes CPU preprocessing, postprocessing, I/O and simulation. Not end-to-end robot latency. |
+| Shared-prefix Bo4 | Object single → shared Bo4: 144/300 → 169/300. At the same four-candidate width, original → shared decision mean: 271.64 → 216.78 ms. | Selection benefit and implementation timing are separate comparisons. Original Bo4 succeeds on 170/300. |
+| Matched CUDA Graph rollout | Single / full Bo4 / first-five Bo4: 98 / 110 / 110 successes out of 200. First-five uses 1,000 vs 2,061 four-way calls and saves 84.55 ms of mean core inference per episode vs full Bo4. | Same physical layouts and policy noise across arms. Success difference vs full Bo4 is 0 pp with paired interval [−2,+2]. |
+| Width and timing | On 300 Object calibration layouts, first-five Bo4 succeeds 167 times versus 142 for full Bo2, 141 for first-ten Bo2 and 148 for first-three Bo8. | Five queries were chosen on this cohort. Proposal budgets differ across arms. |
 
-The frozen actor has 450,046,176 parameters; the paired Object twin critic has 43,756,674. No new training occurred in the hardware-material delivery. Shared-process memory retains both models even for BC, so memory differences do not estimate critic size. N16/N1+Q median ratio 1.28 is a measured GPU batching result, not a hardware-independent scaling law or chip result.
+VGAS provides the frozen actor, critic and selection rule. The new work covers implementation and inference-budget evaluation. The timing scope is A100 core inference, with robot and chip measurements still pending. Earlier Corrector training and offline refinement results remain in the evidence ledger.
 
-Live research-server delivery manifest bindings were checked for results, timing and method/negative-result records; all timing conditions contain sixty raw samples. Full raw rollout audits and model inference were not rerun. mc509 still times out. See the [dated evidence ledger](evidence.md) and [research rounds](docs/research-rounds.md).
+The published result ledger was verified against the local checkout at the public commit. Both workstation SSH checks timed out. [Follow-on result audit](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/paper/CLAIMS_AUDIT.md) · [Dated evidence ledger](evidence.md) · [Research rounds](docs/research-rounds.md)
 
 ## Experiment map
 
@@ -48,6 +48,6 @@ The useful result is not a claimed corrective VLA. It is the discipline to stop:
 
 The existing [ECDC pair selector](core/ecdc.py) and [PACE eligibility gate](core/pace.py) are small, dependency-free offline utilities. The detailed archive of earlier falsified ideas remains in the [exploration ledger](docs/exploration-ledger.md); it is linked rather than repeated here so the project page stays readable.
 
-## Next evidence gate
+## Evidence boundary
 
-The current task-specific reproduction is reportable. A second-task Bo4 replication or further trigger work remains a research decision, not an accepted result. Keep the candidate-count trade-off separate from a prespecified success-retention gate and measured latency. Do not deploy or tune the relative-Q proxy without a true live-continuation comparator.
+The follow-on repository records the completed comparison. Evaluation remains scoped to the reported LIBERO cohorts and A100 inference path. [Published follow-on repository](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/README.md)

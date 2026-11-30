@@ -1,6 +1,6 @@
 # VLA-Corrector research rounds
 
-**Checked:** 2026-11-16. Live delivery results/timing/method manifest bindings checked; all earlier rounds retain their original verification scope.
+**Checked:** 2026-11-30 against the published follow-on result ledgers and matching local revision. Both workstation SSH checks timed out. Earlier rounds retain their dated verification scope.
 
 | Round | Question | Implementation and fixed comparison | Observed result | Decision |
 | --- | --- | --- | --- | --- |
@@ -400,6 +400,14 @@ A fixed-observation A100 inference study uses five warmups and sixty samples eac
 Resident-tensor vision, batched generation, critic scoring and selection are timed; CPU preprocessing, postprocessing, I/O and simulation are excluded. BC omits Q computation but the critic stays resident, so allocated/reserved memory differences cannot identify critic footprint. Shared GPU timing is not chip deployment, an end-to-end control deadline or a universal throughput result.
 
 Delivery includes preserved negative Corrector/OGG/QGF/gating findings and method/source distinctions. Long demonstration videos show original Bo8, not newly rerun Bo4. No new training or success-rate experiment was performed for the hardware-material delivery. The November 16 monitor verified selected live manifest hashes and raw timing sample counts, not all prior raw trajectories. Further chip mapping, a same-candidate uniform comparator and any new experiment remain uncompleted research choices.
+
+## Rounds 27–28: shared-prefix inference and early-window selection
+
+**27 · Shared prefix and Graph replay.** Reuse the visual-language prefix across proposals while keeping the released VGAS scoring rule. The accepted Object comparison is 144/300 for single sampling, 170/300 for original Bo4 and 169/300 for shared Bo4. The matched Bo4 inference means are 271.64 and 216.78 ms. The earlier failed numerical comparison and the candidate-zero wrapper batch are excluded from these headline results. In the separate fixed-observation Graph benchmark, Bo4 median decision time is 225.74 ms eager and 80.54 ms with replay. Packed INT8 critic storage is a separate experiment. [Claims and provenance audit](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/paper/CLAIMS_AUDIT.md)
+
+**28 · Where to spend four-way queries.** The frozen first-five schedule scores four proposals on its first five queries, then samples one. In the 200-layout matched Graph comparison, full Bo4 and first-five both have 110 successes, with two paired recoveries and two harms, and calls fall from 2,061 to 1,000. Mean core inference falls from 943.96 to 859.41 ms per episode. Single sampling is 98/200 with 825.19 ms per episode. The reported timing excludes model-side input/action processing outside the timed path, environment steps and startup. [Matched Graph ledger](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/results/graph-closed-loop/README.md)
+
+On the Object cohort used to choose the five-query window, first-five Bo4 reaches 167/300 versus full Bo2 142/300, first-ten Bo2 141/300 and first-three Bo8 148/300. The paired differences favor first-five in those tested comparisons. The arms consume different proposal budgets and the selected window can benefit from calibration on this cohort. This is an empirical comparison of fixed schedules. [Follow-on results and limits](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/README.md)
 
 ## Public evidence boundary
 

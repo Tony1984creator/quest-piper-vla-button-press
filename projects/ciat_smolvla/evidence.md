@@ -1,11 +1,23 @@
 # Dated evidence ledger
 
-**Reporting date:** 2026-11-16  
+**Reporting date:** 2026-11-30  
 **Evidence level:** offline simulation probe
 
 For the route → implementation → result → decision sequence, see [research rounds](docs/research-rounds.md). The table below groups completed measurements by study and should not be read as one combined benchmark.
 
-## Current completed evidence — 2026-11-16
+## Current completed evidence — 2026-11-30
+
+| Track | Verified result | Scope |
+| --- | --- | --- |
+| Paired simulation | Object single → shared Bo4: 144/300 → 169/300 (+8.33 pp). Long Task 2: 93/256 → 124/256 (+12.11 pp). | Object is a separate cohort from the earlier 600-rollout confirmation. Long Task 2 was selected during development. The early 1,200-episode wrapper run that executed candidate zero was excluded from the follow-on evaluation. |
+| Shared-prefix inference | Object original → shared Bo4 mean decision time 271.64 → 216.78 ms. Success totals 170/300 and 169/300. | Same candidate width and cohort. Timing covers the A100 decision path. |
+| CUDA Graph | Fixed-observation Bo4 median decision time 225.74 → 80.54 ms. On 200 matched Object layouts, first-five vs full Bo4 saves 84.55 ms core inference per episode (95% paired interval [−103.24,−66.24]). | The fixed-input benchmark excludes capture. Closed-loop totals are 110/200 in both multi-candidate arms, with two recoveries and two harms. Single sampling is 98/200 and averages 825.19 ms, versus 859.41 ms for first-five. |
+| Critic storage | Packed INT8 critic weights 175.03 → 44.02 MB, including scales. | Independent storage experiment. The inference path unpacks weights. |
+| Offline and closed-loop training checks | Executed-action refinement improves offline AUC 0.495 → 0.639 but falls to 91/200 from the frozen schedule's 110/200 in closed loop. Same-state candidate refinement misses its +0.08 offline AUC gate (+0.0754). | The latter has no closed-loop outcome. Training and fixed-branch scoring evidence remain separate from frozen-policy evaluation. |
+
+The local checkout matched the public revision. The repository's result validator and Graph ledger recomputation passed. Both workstations timed out, so the latest live directories and physical robot activity remain unverified. [Claims audit](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/paper/CLAIMS_AUDIT.md) · [Graph protocol and evidence](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/results/graph-closed-loop/README.md)
+
+## Previously checked evidence — 2026-11-16
 
 - **Object full-suite confirmation:** author BC 259/600 → Bo4 304/600; +7.50 pp, 95% physical-scene bootstrap interval [+2.67,+12.33], 129 recoveries and 84 harms. Three hundred physical initial states, two policy noises each; all ten tasks included.
 - **Separate Long evidence:** Task 2 E2 BC 100/256 → Bo4 121/256; +8.20 pp [+1.95,+14.45]. Task/analysis were chosen during development. The earlier first Long adjusted interval [+3.91,+28.91] is **98.75%**, not 95%; its 95% interval is [+6.25,+26.56].

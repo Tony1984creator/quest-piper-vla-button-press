@@ -20,11 +20,9 @@ Compare the ACT baseline with the auxiliary predictive objective under identical
 
 **Acceptance:** load/migration record, gradient and loss logs, comparable curves, and an explicit conclusion whether the auxiliary objective helps, hurts, or is inconclusive.
 
-## 3.5. Task-specific selection and cost evidence
+## 3.5. VLA-Corrector and frozen VGAS follow-on
 
-Task 2 native Bo8 gains repeat across three batches; QGF and Task 3 remain uncertain. Dense Bo4's candidate savings are reportable, but the gain-retention gate did not pass. Preserve the frozen comparisons and distinguish candidate count from latency.
-
-A second-task Bo4 check and further trigger work remain separate research decisions. For any next trigger test, fix the live-continuation comparator, dose controls, success retention and timing measurement before observing outcomes. Current results do not establish a learned benefit gate or a physical robot gain. See the [research rounds](../../projects/ciat_smolvla/docs/research-rounds.md).
+The published follow-on records shared-prefix and CUDA Graph inference plus paired fixed-window comparisons. The Object Graph experiment measures lower core inference time for first-five versus full Bo4. Wider validation and physical deployment remain open. [Research rounds](../../projects/ciat_smolvla/docs/research-rounds.md)
 
 ## 4. Guarded closed-loop evaluation
 
