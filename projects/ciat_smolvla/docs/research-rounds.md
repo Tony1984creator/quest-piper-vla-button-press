@@ -409,14 +409,6 @@ Delivery includes preserved negative Corrector/OGG/QGF/gating findings and metho
 
 On the Object cohort used to choose the five-query window, first-five Bo4 reaches 167/300 versus full Bo2 142/300, first-ten Bo2 141/300 and first-three Bo8 148/300. The paired differences favor first-five in those tested comparisons. The arms consume different proposal budgets and the selected window can benefit from calibration on this cohort. This is an empirical comparison of fixed schedules. [Follow-on results and limits](https://github.com/Tony1984creator/smolvla-shared-prefix-vgas/blob/2567cd4d86f285548fe3cc778cd4596a0821df7b/README.md)
 
-## Round 29: quantized actor deployment checks
-
-The new Object and Goal actors are assessed against their own floating-point checkpoints. W8G gives 437/500 vs 441/500 on Object and 441/500 vs 445/500 on Goal. Adding expert softmax emulation to Object gives 443/500. These paired simulator rollouts pass the recorded 85%-relative-success threshold. Their intervals cross zero, and the experiments establish retention under that specific criterion.
-
-For Object W4A4, the export and fixed-observation action checks are complete. A single CPU optimization update on a real demonstration verifies the QAT training path. Multi-step training, checkpoint selection and the formal W4A4 closed-loop evaluation remain open.
-
-An earlier fixed architecture has separate simulation results of 205/500 versus 236/500 FP, with isolated patch board output matching its reference according to the component report. Board component verification, full-policy simulation, and physical robot success have separate scopes. The December 7 monitor read the research server receipts. The second workstation timed out.
-
 ## Public evidence boundary
 
 All outcomes here are offline simulation studies. A rescue in an exposed state demonstrates a specific paired outcome, not an independent held-out success rate. The two-task natural pilot tests portability of the frozen policy interface, not cross-task correction. No result on this page measures real robot performance.

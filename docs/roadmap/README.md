@@ -24,6 +24,10 @@ Compare the ACT baseline with the auxiliary predictive objective under identical
 
 The published follow-on records shared-prefix and CUDA Graph inference plus paired fixed-window comparisons. The Object Graph experiment measures lower core inference time for first-five versus full Bo4. Wider validation and physical deployment remain open. [Research rounds](../../projects/ciat_smolvla/docs/research-rounds.md)
 
+## 3.6. SmolVLA quantization
+
+W8G paired evaluations are complete for Object and Goal. The next evidence gate is multi-step W4A4 training, checkpoint selection and paired simulation. Full-policy board validation remains a separate milestone. [Quantization project](../../projects/smolvla_quantization/README.md)
+
 ## 4. Guarded closed-loop evaluation
 
 Keep any policy output behind the existing private safety gate and collect command/feedback timestamps with visual and human outcome labels.
