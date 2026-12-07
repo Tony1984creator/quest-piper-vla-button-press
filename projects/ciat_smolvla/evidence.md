@@ -1,11 +1,19 @@
 # Dated evidence ledger
 
-**Reporting date:** 2026-11-30  
+**Reporting date:** 2026-12-07  
 **Evidence level:** offline simulation probe
 
 For the route → implementation → result → decision sequence, see [research rounds](docs/research-rounds.md). The table below groups completed measurements by study and should not be read as one combined benchmark.
 
-## Current completed evidence — 2026-11-30
+## Current completed evidence — 2026-12-07
+
+- Paired deployment simulation on fine-tuned actors gives Object FP 441/500 versus W8G 437/500 (23 recoveries, 27 harms), and Goal FP 445/500 versus W8G 441/500 (13 recoveries, 17 harms). Object W8G with expert softmax emulation gives 443/500 (27 recoveries, 25 harms). Each passes the recorded 85%-relative-success threshold. Paired intervals include zero.
+- W4A4 engineering checks cover calibrating and exporting the Object actor, followed by a single real-demonstration CPU QAT update. Initial dev30 action RMSE is 0.551 in normalized action space. Final W4A4 success and selected multi-step training results are pending.
+- An earlier Object deployment configuration gives 205/500 in simulation versus 236/500 for its own FP checkpoint. Its isolated patch operation has board-level word-for-word verification in the project report. The full-policy result uses software emulation. Neither cohort shares the new actor's FP denominator.
+
+December 7 verification used the live research server's paired summaries, CPU QAT receipt and component report. The second workstation timed out, and no physical robot result was verified.
+
+## Previously checked evidence — 2026-11-30
 
 | Track | Verified result | Scope |
 | --- | --- | --- |

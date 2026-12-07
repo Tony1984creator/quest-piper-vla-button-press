@@ -16,7 +16,19 @@ This project is a **measurement and evidence-design study**, not a robot-control
 
 No raw trajectories, task descriptions, model files, environment configuration, execution paths, or simulator/control code are included. Public numbers are aggregated so the portfolio communicates experimental reasoning without exposing the underlying asset.
 
-## Current snapshot — 2026-11-30
+## Current snapshot — 2026-12-07
+
+The deployment follow-on completed paired W8G evaluations for a newly fine-tuned actor. Each comparison uses the matching floating-point checkpoint and 500 simulated rollouts.
+
+| Suite and inference path | Floating-point → quantized successes | Paired difference |
+| --- | --- | --- |
+| Object, W8G | 441/500 → 437/500 | −0.8 pp, 95% interval [−3.6,+1.8] |
+| Object, W8G with expert softmax emulation | 441/500 → 443/500 | +0.4 pp, [−2.4,+3.2] |
+| Goal, W8G | 445/500 → 441/500 | −0.8 pp, [−3.0,+1.2] |
+
+All three pass the recorded relative success-retention threshold of 85% of their floating-point reference. On Object, W4A4 has reached export and one CPU QAT update on a real demonstration. Multi-step QAT and W4A4 rollout efficacy remain pending. Board evidence currently covers an isolated patch operation. Full-policy board execution and physical robot outcomes remain unverified.
+
+## Shared-prefix results — 2026-11-30
 
 The frozen SmolVLA/VGAS follow-on now has a shared visual-language prefix, width-specific CUDA Graph replay, and paired simulation results for early-window candidate selection.
 
